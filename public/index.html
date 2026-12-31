@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Handsign Suara</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Handsign Suara</h1>
+  <p id="status" role="status">Tekan Mulai, lalu izinkan kamera.</p>
+</header>
+<main>
+  <section class="stage">
+    <div class="modes" role="group" aria-label="Mode">
+      <button data-mode="Kata" aria-pressed="true">Kata</button>
+      <button data-mode="Huruf" aria-pressed="false">Huruf A–Z</button>
+      <button data-mode="Angka" aria-pressed="false">Angka 0–9</button>
+      <span id="hint"></span>
+    </div>
+    <div class="view" id="view">
+      <video id="video" playsinline muted></video>
+      <canvas id="canvas"></canvas>
+      <button id="start" class="primary">Mulai kamera</button>
+    </div>
+    <div class="caption" aria-live="polite">
+      <strong id="spoken">Belum ada isyarat</strong>
+      <span id="guess"></span>
+      <div class="bar"><i id="progress"></i></div>
+    </div>
+    <div class="line">
+      <output id="transcript"></output>
+      <button id="say">Ucapkan semua</button>
+      <button id="clear">Hapus</button>
+    </div>
+    <div class="controls">
+      <button id="testSound">Tes speaker</button>
+      <button id="stop" disabled>Matikan kamera</button>
+      <label>Volume <input id="volume" type="range" min="0" max="1" step="0.05" value="0.8"></label>
+      <label><input id="useChime" type="checkbox" checked> Nada</label>
+      <label><input id="useVoice" type="checkbox" checked> Ucapan</label>
+    </div>
+    <ul class="checks">
+      <li id="ck-speaker">Speaker: belum dites</li>
+      <li id="ck-camera">Kamera: belum dites</li>
+      <li id="ck-hand">Tangan: belum terlihat</li>
+      <li id="ck-pose">Bahu: belum terlihat</li>
+    </ul>
+  </section>
+  <section class="list">
+    <h2>Isyarat BISINDO <span id="score"></span></h2>
+    <div class="demo">
+      <canvas id="demo" width="480" height="300" role="img" aria-label="Peraga gerak isyarat"></canvas>
+      <p id="demoName"></p>
+    </div>
+    <input id="search" type="search" placeholder="Cari isyarat" aria-label="Cari isyarat">
+    <ul id="signs"></ul>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
